@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=65.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weatherpolybot"
+version = "0.1.0"
+description = "Compare WeatherNext forecasts to Polymarket weather bets to find edge"
+requires-python = ">=3.9"
+dependencies = [
+    "requests>=2.31",
+    "py-clob-client>=0.34",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "click>=8.0",
+    "rich>=13.0",
+    "cachetools>=5.3",
+    "earthengine-api>=0.1.390",
+    "google-auth>=2.0",
+    "eval_type_backport>=0.2.0; python_version < '3.10'",
+    "streamlit>=1.30",
+]
+
+[project.scripts]
+weatherpolybot = "weatherpolybot.cli:cli"
+
+[tool.setuptools.packages.find]
+include = ["weatherpolybot*"]
